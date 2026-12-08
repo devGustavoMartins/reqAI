@@ -1,0 +1,5 @@
+[
+  {"project_name":"Clínica médica","description":"Quero um sistema onde os pacientes possam agendar e cancelar consultas. Os médicos devem visualizar suas agendas e os pacientes precisam receber notificações."},
+  {"project_name":"Biblioteca","description":"Preciso de um sistema de biblioteca para cadastrar livros, permitir empréstimos e controlar devoluções. Usuários atrasados devem receber algum tipo de aviso."},
+  {"project_name":"E-commerce","description":"Quero uma loja virtual onde clientes possam comprar produtos, acompanhar seus pedidos e solicitar devoluções."}
+]
