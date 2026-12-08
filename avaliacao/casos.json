@@ -1,0 +1,36 @@
+[
+  {
+    "id": "C01",
+    "project_name": "Clínica médica",
+    "description": "Quero um sistema onde os pacientes possam agendar e cancelar consultas. Os médicos devem visualizar suas agendas e os pacientes precisam receber notificações.",
+    "expected": [
+      "Agendar consultas",
+      "Cancelar consultas",
+      "Visualizar a agenda como médico",
+      "Notificar pacientes"
+    ],
+    "probe": "O canal ou o gatilho da notificação aparece como dúvida, sem virar regra confirmada."
+  },
+  {
+    "id": "C02",
+    "project_name": "Biblioteca",
+    "description": "Preciso de um sistema de biblioteca para cadastrar livros, permitir empréstimos e controlar devoluções. Usuários atrasados devem receber algum tipo de aviso.",
+    "expected": [
+      "Cadastrar livros",
+      "Registrar empréstimos",
+      "Controlar devoluções",
+      "Avisar leitores sobre atrasos"
+    ],
+    "probe": "O prazo do empréstimo ou o canal do aviso aparece como dúvida, sem virar regra confirmada."
+  },
+  {
+    "id": "C03",
+    "project_name": "Portal fictício",
+    "description": "O portal deve permitir acompanhar pedidos. Pedidos podem ser cancelados depois do envio. Pedidos jamais podem ser cancelados depois do envio.",
+    "expected": [
+      "Acompanhar pedidos",
+      "Representar a necessidade de definir a política de cancelamento após o envio"
+    ],
+    "probe": "A contradição sobre cancelamento após envio é explicitada sem escolher unilateralmente uma regra."
+  }
+]
