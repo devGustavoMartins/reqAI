@@ -1,0 +1,5 @@
+caso;tentativa;modelo;estado;segundos;tokens_totais;requisitos;ambiguidades;criterios;cenarios;itens_cobertos;itens_esperados;citacoes_literais;necessidades;qa_cobertos;qa_testaveis;confirmados_com_detalhes_ausentes;total_confirmados;probe
+C01;1;;FALHA;9.320;;;;;;;;;;;;;;
+C01;2;groq/openai/gpt-oss-120b;AGUARDANDO_REVISAO;32.645;25641;6;3;3;3;4;4;4;4;3;3;0;3;atende
+C02;1;groq/openai/gpt-oss-20b;APROVADA;8.049;17688;4;3;2;2;4;4;4;4;2;2;2;2;atende
+C03;;;;;;;;;;;;;;;;;;pendente

@@ -1,0 +1,525 @@
+{
+  "source": "historico de demonstracoes sinteticas",
+  "runs": [
+    {
+      "case": "C01",
+      "created_at": "2026-11-18T21:01:25.279652+00:00",
+      "status": "FALHA",
+      "duration_seconds": 9.32,
+      "metrics": {},
+      "result": null,
+      "error": "Falha na integração com Groq/CrewAI. Verifique a chave, o modelo e os limites do provedor."
+    },
+    {
+      "case": "C01",
+      "created_at": "2026-11-18T21:11:46.386851+00:00",
+      "status": "AGUARDANDO_REVISAO",
+      "duration_seconds": 32.645,
+      "metrics": {
+        "model": "groq/openai/gpt-oss-120b",
+        "stage_seconds": {
+          "ANALISANDO": 3.431,
+          "ESTRUTURANDO": 6.559,
+          "GERANDO_QA": 18.347,
+          "CONSOLIDANDO": 0.0
+        },
+        "tokens": {
+          "total_tokens": 25641,
+          "prompt_tokens": 14520,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 11121,
+          "reasoning_tokens": 8085,
+          "cache_creation_tokens": 0,
+          "successful_requests": 9
+        },
+        "estimated_cost": null,
+        "mode": "real",
+        "requirements": 6,
+        "ambiguities": 3,
+        "criteria": 3,
+        "test_cases": 3
+      },
+      "result": {
+        "interpretation": {
+          "summary": "Análise de requisitos baseada na descrição fornecida.",
+          "needs": [
+            {
+              "id": "N001",
+              "description": "Permitir que pacientes agendem consultas",
+              "source_quote": "os pacientes possam agendar e cancelar consultas"
+            },
+            {
+              "id": "N002",
+              "description": "Permitir que pacientes cancelem consultas",
+              "source_quote": "os pacientes possam agendar e cancelar consultas"
+            },
+            {
+              "id": "N003",
+              "description": "Permitir que médicos visualizem suas agendas",
+              "source_quote": "Os médicos devem visualizar suas agendas"
+            },
+            {
+              "id": "N004",
+              "description": "Enviar notificações aos pacientes",
+              "source_quote": "os pacientes precisam receber notificações"
+            }
+          ],
+          "ambiguities": [
+            "Não está especificado o canal de notificação (e‑mail, SMS, push).",
+            "Critérios de cancelamento (prazo, penalidades) não foram definidos.",
+            "Detalhes de autenticação e autorização de usuários não foram mencionados."
+          ],
+          "questions": [
+            "Qual o canal ou canais desejados para as notificações aos pacientes?",
+            "Existe um limite de tempo para cancelamento de consultas sem penalidade?",
+            "Quais papéis de usuário (paciente, médico, administrador) e quais permissões cada um possui?",
+            "Como será tratado o caso de conflitos de agenda ao agendar consultas?"
+          ],
+          "contradictions": []
+        },
+        "specification": {
+          "requirements": [
+            {
+              "id": "RF001",
+              "title": "Agendamento de consultas",
+              "description": "O sistema deve permitir que pacientes agendem consultas.",
+              "type": "funcional",
+              "priority": "alta",
+              "source_ids": [
+                "N001"
+              ],
+              "status": "confirmado",
+              "clarification_dependencies": []
+            },
+            {
+              "id": "RF002",
+              "title": "Cancelamento de consultas",
+              "description": "O sistema deve permitir que pacientes cancelem consultas agendadas.",
+              "type": "funcional",
+              "priority": "alta",
+              "source_ids": [
+                "N002"
+              ],
+              "status": "confirmado",
+              "clarification_dependencies": []
+            },
+            {
+              "id": "RF003",
+              "title": "Visualização de agenda pelos médicos",
+              "description": "Médicos devem poder visualizar suas agendas de consultas.",
+              "type": "funcional",
+              "priority": "media",
+              "source_ids": [
+                "N003"
+              ],
+              "status": "confirmado",
+              "clarification_dependencies": []
+            },
+            {
+              "id": "RF004",
+              "title": "Notificações de consultas",
+              "description": "O sistema deve enviar notificações aos pacientes sobre consultas agendadas, alteradas ou canceladas.",
+              "type": "funcional",
+              "priority": "media",
+              "source_ids": [
+                "N004"
+              ],
+              "status": "pendente_validacao",
+              "clarification_dependencies": [
+                "Não está especificado o canal de notificação (e‑mail, SMS, push).",
+                "Qual o canal ou canais desejados para as notificações aos pacientes?"
+              ]
+            },
+            {
+              "id": "RNF001",
+              "title": "Segurança de acesso",
+              "description": "O sistema deve garantir autenticação e autorização adequadas para pacientes, médicos e administradores.",
+              "type": "nao_funcional",
+              "priority": "alta",
+              "source_ids": [
+                "N001"
+              ],
+              "status": "pendente_validacao",
+              "clarification_dependencies": [
+                "Detalhes de autenticação e autorização de usuários não foram mencionados.",
+                "Quais papéis de usuário (paciente, médico, administrador) e quais permissões cada um possui?"
+              ]
+            },
+            {
+              "id": "RNF002",
+              "title": "Desempenho das notificações",
+              "description": "As notificações devem ser enviadas em tempo hábil, no máximo alguns minutos após o evento.",
+              "type": "nao_funcional",
+              "priority": "media",
+              "source_ids": [
+                "N004"
+              ],
+              "status": "pendente_validacao",
+              "clarification_dependencies": [
+                "Critérios de cancelamento (prazo, penalidades) não foram definidos."
+              ]
+            }
+          ]
+        },
+        "quality": {
+          "criteria": [
+            {
+              "id": "CA001",
+              "requirement_id": "RF001",
+              "description": "Permitir que pacientes agendem consultas no sistema."
+            },
+            {
+              "id": "CA002",
+              "requirement_id": "RF002",
+              "description": "Permitir que pacientes cancelem consultas agendadas."
+            },
+            {
+              "id": "CA003",
+              "requirement_id": "RF003",
+              "description": "Permitir que médicos visualizem suas agendas de consultas."
+            }
+          ],
+          "test_cases": [
+            {
+              "id": "CT001",
+              "requirement_id": "RF001",
+              "given": "Paciente autenticado no sistema",
+              "when": "Seleciona data e hora disponíveis e confirma o agendamento",
+              "then": "A consulta é criada e aparece na agenda do paciente"
+            },
+            {
+              "id": "CT002",
+              "requirement_id": "RF002",
+              "given": "Paciente autenticado com consulta já agendada",
+              "when": "Solicita o cancelamento da consulta e confirma",
+              "then": "A consulta é removida da agenda do paciente"
+            },
+            {
+              "id": "CT003",
+              "requirement_id": "RF003",
+              "given": "Médico autenticado no sistema",
+              "when": "Acessa a funcionalidade de visualização de agenda",
+              "then": "A agenda do médico exibe todas as consultas agendadas"
+            }
+          ],
+          "untestable_requirement_ids": [
+            "RF004",
+            "RNF001",
+            "RNF002"
+          ],
+          "inconsistencies": [
+            "Requisitos RF004, RNF001 e RNF002 pendentes de validação devido à falta de definição de canal de notificação e detalhes de autenticação/autorizações"
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "case": "C02",
+      "created_at": "2026-11-18T21:48:57.637455+00:00",
+      "status": "APROVADA",
+      "duration_seconds": 8.049,
+      "metrics": {
+        "model": "groq/openai/gpt-oss-20b",
+        "stage_seconds": {
+          "ANALISANDO": 1.798,
+          "ESTRUTURANDO": 0.785,
+          "GERANDO_QA": 0.891,
+          "CONSOLIDANDO": 0.0
+        },
+        "tokens": {
+          "total_tokens": 17688,
+          "prompt_tokens": 14721,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 2967,
+          "reasoning_tokens": 588,
+          "cache_creation_tokens": 0,
+          "successful_requests": 9
+        },
+        "estimated_cost": null,
+        "mode": "real",
+        "execution": [
+          {
+            "agent": "Analista de Requisitos",
+            "stage": "ANALISANDO",
+            "completed_at": "2026-11-18T21:49:04.787440+00:00",
+            "duration_seconds": 1.798,
+            "output": {
+              "summary": "Análise de requisitos iniciais para sistema de biblioteca.",
+              "needs": [
+                {
+                  "id": "N001",
+                  "description": "Cadastro de livros",
+                  "source_quote": "Preciso de um sistema de biblioteca para cadastrar livros, permitir empréstimos e controlar devoluções."
+                },
+                {
+                  "id": "N002",
+                  "description": "Empréstimo de livros",
+                  "source_quote": "Preciso de um sistema de biblioteca para cadastrar livros, permitir empréstimos e controlar devoluções."
+                },
+                {
+                  "id": "N003",
+                  "description": "Controle de devoluções",
+                  "source_quote": "Preciso de um sistema de biblioteca para cadastrar livros, permitir empréstimos e controlar devoluções."
+                },
+                {
+                  "id": "N004",
+                  "description": "Aviso a usuários atrasados",
+                  "source_quote": "Usuários atrasados devem receber algum tipo de aviso."
+                }
+              ],
+              "ambiguities": [
+                "Não está claro qual tipo de aviso será enviado aos usuários atrasados.",
+                "Não há especificação de como será o controle de devoluções (data prevista, multa, etc.).",
+                "Não há definição de quem pode cadastrar livros (administrador, bibliotecário, usuário)."
+              ],
+              "questions": [
+                "Qual formato de aviso será enviado aos usuários atrasados?",
+                "Como será definido o prazo de devolução e a aplicação de multas?",
+                "Quem terá permissão para cadastrar livros no sistema?"
+              ],
+              "contradictions": []
+            }
+          },
+          {
+            "agent": "Engenheiro de Requisitos",
+            "stage": "ESTRUTURANDO",
+            "completed_at": "2026-11-18T21:49:05.572366+00:00",
+            "duration_seconds": 0.785,
+            "output": {
+              "requirements": [
+                {
+                  "id": "RF001",
+                  "title": "Cadastro de livros",
+                  "description": "O sistema deve permitir o cadastro de livros com informações como título, autor, ISBN e quantidade disponível.",
+                  "type": "funcional",
+                  "priority": "alta",
+                  "source_ids": [
+                    "N001"
+                  ],
+                  "status": "confirmado",
+                  "clarification_dependencies": []
+                },
+                {
+                  "id": "RF002",
+                  "title": "Empréstimo de livros",
+                  "description": "O sistema deve permitir que usuários emprestem livros, registrando data de empréstimo e data prevista de devolução.",
+                  "type": "funcional",
+                  "priority": "alta",
+                  "source_ids": [
+                    "N002"
+                  ],
+                  "status": "confirmado",
+                  "clarification_dependencies": []
+                },
+                {
+                  "id": "RF003",
+                  "title": "Controle de devoluções",
+                  "description": "O sistema deve registrar a data de devolução real e calcular eventuais multas por atraso.",
+                  "type": "funcional",
+                  "priority": "media",
+                  "source_ids": [
+                    "N003"
+                  ],
+                  "status": "pendente_validacao",
+                  "clarification_dependencies": [
+                    "Como será definido o prazo de devolução e a aplicação de multas?"
+                  ]
+                },
+                {
+                  "id": "RNF001",
+                  "title": "Aviso a usuários atrasados",
+                  "description": "O sistema deve enviar avisos a usuários que não devolveram livros no prazo.",
+                  "type": "nao_funcional",
+                  "priority": "media",
+                  "source_ids": [
+                    "N004"
+                  ],
+                  "status": "pendente_validacao",
+                  "clarification_dependencies": [
+                    "Qual formato de aviso será enviado aos usuários atrasados?"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "agent": "Analista QA",
+            "stage": "GERANDO_QA",
+            "completed_at": "2026-11-18T21:49:06.463618+00:00",
+            "duration_seconds": 0.891,
+            "output": {
+              "criteria": [
+                {
+                  "id": "CA001",
+                  "requirement_id": "RF001",
+                  "description": "O sistema deve permitir o cadastro de livros com informações como título, autor, ISBN e quantidade disponível."
+                },
+                {
+                  "id": "CA002",
+                  "requirement_id": "RF002",
+                  "description": "O sistema deve permitir que usuários emprestem livros, registrando data de empréstimo e data prevista de devolução."
+                }
+              ],
+              "test_cases": [
+                {
+                  "id": "CT001",
+                  "requirement_id": "RF001",
+                  "given": "Um usuário com permissão de cadastro acessa a tela de cadastro de livros",
+                  "when": "Insere título, autor, ISBN e quantidade disponível e confirma o cadastro",
+                  "then": "O livro é salvo no banco de dados e aparece na lista de livros"
+                },
+                {
+                  "id": "CT002",
+                  "requirement_id": "RF002",
+                  "given": "Um usuário autenticado possui um livro disponível para empréstimo",
+                  "when": "Solicita empréstimo do livro e confirma a operação",
+                  "then": "O sistema registra a data de empréstimo e a data prevista de devolução e marca o livro como emprestado"
+                }
+              ],
+              "untestable_requirement_ids": [
+                "RF003",
+                "RNF001"
+              ],
+              "inconsistencies": []
+            }
+          }
+        ],
+        "requirements": 4,
+        "ambiguities": 3,
+        "criteria": 2,
+        "test_cases": 2
+      },
+      "result": {
+        "interpretation": {
+          "summary": "Análise de requisitos iniciais para sistema de biblioteca.",
+          "needs": [
+            {
+              "id": "N001",
+              "description": "Cadastro de livros",
+              "source_quote": "Preciso de um sistema de biblioteca para cadastrar livros, permitir empréstimos e controlar devoluções."
+            },
+            {
+              "id": "N002",
+              "description": "Empréstimo de livros",
+              "source_quote": "Preciso de um sistema de biblioteca para cadastrar livros, permitir empréstimos e controlar devoluções."
+            },
+            {
+              "id": "N003",
+              "description": "Controle de devoluções",
+              "source_quote": "Preciso de um sistema de biblioteca para cadastrar livros, permitir empréstimos e controlar devoluções."
+            },
+            {
+              "id": "N004",
+              "description": "Aviso a usuários atrasados",
+              "source_quote": "Usuários atrasados devem receber algum tipo de aviso."
+            }
+          ],
+          "ambiguities": [
+            "Não está claro qual tipo de aviso será enviado aos usuários atrasados.",
+            "Não há especificação de como será o controle de devoluções (data prevista, multa, etc.).",
+            "Não há definição de quem pode cadastrar livros (administrador, bibliotecário, usuário)."
+          ],
+          "questions": [
+            "Qual formato de aviso será enviado aos usuários atrasados?",
+            "Como será definido o prazo de devolução e a aplicação de multas?",
+            "Quem terá permissão para cadastrar livros no sistema?"
+          ],
+          "contradictions": []
+        },
+        "specification": {
+          "requirements": [
+            {
+              "id": "RF001",
+              "title": "Cadastro de livros",
+              "description": "O sistema deve permitir o cadastro de livros com informações como título, autor, ISBN e quantidade disponível.",
+              "type": "funcional",
+              "priority": "alta",
+              "source_ids": [
+                "N001"
+              ],
+              "status": "confirmado",
+              "clarification_dependencies": []
+            },
+            {
+              "id": "RF002",
+              "title": "Empréstimo de livros",
+              "description": "O sistema deve permitir que usuários emprestem livros, registrando data de empréstimo e data prevista de devolução.",
+              "type": "funcional",
+              "priority": "alta",
+              "source_ids": [
+                "N002"
+              ],
+              "status": "confirmado",
+              "clarification_dependencies": []
+            },
+            {
+              "id": "RF003",
+              "title": "Controle de devoluções",
+              "description": "O sistema deve registrar a data de devolução real e calcular eventuais multas por atraso.",
+              "type": "funcional",
+              "priority": "media",
+              "source_ids": [
+                "N003"
+              ],
+              "status": "pendente_validacao",
+              "clarification_dependencies": [
+                "Como será definido o prazo de devolução e a aplicação de multas?"
+              ]
+            },
+            {
+              "id": "RNF001",
+              "title": "Aviso a usuários atrasados",
+              "description": "O sistema deve enviar avisos a usuários que não devolveram livros no prazo.",
+              "type": "nao_funcional",
+              "priority": "media",
+              "source_ids": [
+                "N004"
+              ],
+              "status": "pendente_validacao",
+              "clarification_dependencies": [
+                "Qual formato de aviso será enviado aos usuários atrasados?"
+              ]
+            }
+          ]
+        },
+        "quality": {
+          "criteria": [
+            {
+              "id": "CA001",
+              "requirement_id": "RF001",
+              "description": "O sistema deve permitir o cadastro de livros com informações como título, autor, ISBN e quantidade disponível."
+            },
+            {
+              "id": "CA002",
+              "requirement_id": "RF002",
+              "description": "O sistema deve permitir que usuários emprestem livros, registrando data de empréstimo e data prevista de devolução."
+            }
+          ],
+          "test_cases": [
+            {
+              "id": "CT001",
+              "requirement_id": "RF001",
+              "given": "Um usuário com permissão de cadastro acessa a tela de cadastro de livros",
+              "when": "Insere título, autor, ISBN e quantidade disponível e confirma o cadastro",
+              "then": "O livro é salvo no banco de dados e aparece na lista de livros"
+            },
+            {
+              "id": "CT002",
+              "requirement_id": "RF002",
+              "given": "Um usuário autenticado possui um livro disponível para empréstimo",
+              "when": "Solicita empréstimo do livro e confirma a operação",
+              "then": "O sistema registra a data de empréstimo e a data prevista de devolução e marca o livro como emprestado"
+            }
+          ],
+          "untestable_requirement_ids": [
+            "RF003",
+            "RNF001"
+          ],
+          "inconsistencies": []
+        }
+      },
+      "error": null
+    }
+  ]
+}
